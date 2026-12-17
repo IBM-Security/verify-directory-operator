@@ -11,6 +11,7 @@ if [ $# -ne 1 ] ; then
 fi
 
 tlspath=`dirname $0`/../certs
+$tlspath/generate.sh || exit 1
 
 kubectl create secret generic isvd-secret --from-literal=license-key=$1 \
         --from-literal=admin_password=passw0rd1 \
